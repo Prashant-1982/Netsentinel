@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* --- Dark theme (default) --- */
+  :root,
+  [data-theme="dark"] {
+    --color-base-950: 5 10 18;
+    --color-base-900: 10 15 26;
+    --color-base-800: 16 24 39;
+    --color-base-700: 24 34 52;
+
+    --color-accent-400: 94 234 212;
+    --color-accent-500: 34 211 238;
+    --color-accent-600: 8 145 178;
+
+    --color-line: 255 255 255; /* used with low opacity, e.g. border-line/10 */
+
+    --color-slate-50: 248 250 252;
+    --color-slate-100: 241 245 249;
+    --color-slate-200: 226 232 240;
+    --color-slate-300: 203 213 225;
+    --color-slate-400: 148 163 184;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 71 85 105;
+    --color-slate-700: 51 65 85;
+    --color-slate-800: 30 41 59;
+    --color-slate-900: 15 23 42;
+  }
+
+  /* --- Light theme --- */
+  [data-theme="light"] {
+    --color-base-950: 244 247 251; /* page background */
+    --color-base-900: 255 255 255; /* panel/card surface */
+    --color-base-800: 237 241 246; /* input/inset surface */
+    --color-base-700: 223 229 237; /* slightly deeper inset */
+
+    --color-accent-400: 13 148 136;
+    --color-accent-500: 8 145 178;
+    --color-accent-600: 14 116 144;
+
+    --color-line: 15 23 42; /* dark line at low opacity instead of invisible white-on-white */
+
+    /* Text scale inverted: what was light text on dark bg becomes dark text on light bg */
+    --color-slate-50: 15 23 42;
+    --color-slate-100: 30 41 59;
+    --color-slate-200: 51 65 85;
+    --color-slate-300: 71 85 105;
+    --color-slate-400: 100 116 139;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 148 163 184;
+    --color-slate-700: 203 213 225;
+    --color-slate-800: 226 232 240;
+    --color-slate-900: 241 245 249;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-base-950 text-slate-200 antialiased transition-colors duration-300;
+    background-image: radial-gradient(ellipse at top, rgba(34, 211, 238, 0.06), transparent 60%);
+  }
+  [data-theme="light"] body {
+    background-image: radial-gradient(ellipse at top, rgba(8, 145, 178, 0.05), transparent 60%);
+  }
+}
+
+@layer components {
+  /* Reusable "glass panel" surface used across the app */
+  .glass-panel {
+    @apply bg-base-900/60 border border-line/5 backdrop-blur-xl rounded-2xl shadow-[0_0_1px_rgba(255,255,255,0.05)] transition-colors duration-300;
+  }
+
+  .glow-border {
+    @apply border border-accent-500/20 shadow-glow;
+  }
+}
+
+/* --- Login splash animation keyframes --- */
+@keyframes ns-revolve {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ns-zoom-fade {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ns-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

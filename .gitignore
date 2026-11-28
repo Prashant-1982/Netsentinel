@@ -1,0 +1,28 @@
+# --- Secrets ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+backend/netsentinel.db
+.venv/
+venv/
+
+# --- Node / Frontend ---
+node_modules/
+frontend/dist/
+.vite/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Reports output ---
+reports/*.pdf
+reports/*.html
+!reports/.gitkeep
